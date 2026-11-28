@@ -8,7 +8,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
 body{background:#07070f;color:#fff}
-header{position:sticky;top:0;z-index:20;background:rgba(10,10,20,.92);backdrop-filter:blur(10px);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2a44}
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,20,.95);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2a44}
 .logo{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:900}
 .logo-box{width:44px;height:44px;background:linear-gradient(135deg,#7c3aed,#ec4899,#22d3ee);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1);box-shadow:0 0 25px #ec4899}}
@@ -23,19 +23,19 @@ header{position:sticky;top:0;z-index:20;background:rgba(10,10,20,.92);backdrop-f
 .pc-box h2{font-size:18px}
 .pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .pc-grid a{padding:14px;border-radius:12px;text-align:center;text-decoration:none;font-weight:bold;font-size:14px}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;scrollbar-width:none}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 16px}
 .cat{background:#1a1a2e;border:1px solid #2a2a44;padding:8px 16px;border-radius:20px;cursor:pointer;white-space:nowrap;font-size:13px}
 .cat.active{background:linear-gradient(90deg,#7c3aed,#ec4899);border:none;font-weight:bold}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:13px;padding:8px 16px 28px}
 .card{background:#131322;border:1px solid #23233a;border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s;position:relative}
 .card:hover{transform:translateY(-4px);border-color:#7c3aed;box-shadow:0 10px 25px rgba(124,58,237,.4)}
-.card .thumb{height:105px;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,#1e1e32,#2a0a4a)}
+.thumb-img{width:100%;height:115px;object-fit:cover;display:block;background:#1e1e32}
 .card .info{padding:10px}
 .card b{font-size:13px}
 .card small{color:#999;font-size:11px}
 .playbtn{margin-top:7px;background:#7c3aed;color:#fff;border:none;width:100%;padding:8px;border-radius:9px;font-weight:bold;cursor:pointer;font-size:13px}
-.hot{position:absolute;top:7px;left:7px;background:#ef4444;color:#fff;font-size:10px;padding:3px 7px;border-radius:8px;font-weight:bold}
-.own{position:absolute;top:7px;right:7px;background:#22c55e;color:#fff;font-size:10px;padding:3px 7px;border-radius:8px;font-weight:bold}
+.hot{position:absolute;top:7px;left:7px;background:#ef4444;color:#fff;font-size:10px;padding:3px 7px;border-radius:8px;font-weight:bold;z-index:2}
+.own{position:absolute;top:7px;right:7px;background:#22c55e;color:#fff;font-size:10px;padding:3px 7px;border-radius:8px;font-weight:bold;z-index:2}
 #player{position:fixed;inset:0;background:#000;z-index:100;display:none;flex-direction:column}
 .topbar{display:flex;justify-content:space-between;padding:12px;background:#12121f;align-items:center}
 .topbar button{border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:bold;background:#ef4444;color:#fff}
@@ -50,10 +50,10 @@ footer{text-align:center;padding:20px;color:#666;font-size:12px}
 </head>
 <body>
 <header><div class="logo"><div class="logo-box">👾</div>SHADOW <span>GAMING</span></div><input class="search" id="search" placeholder="🔍 Search 100+ games..." oninput="render()"></header>
-<div class="hero"><h1>PLAY 100+ GAMES. <span>NO DOWNLOAD.</span><br>NO IFRAME. JUST PLAY! 💀🔥</h1><p>CrazyGames + GameDistribution + Poki + Own Games - All in One</p><div><span class="badge">🔥 100+ Games</span><span class="badge">⚡ No Iframe Error</span><span class="badge">📱 Mobile + PC</span><span class="badge">💯 100% Free</span></div></div>
+<div class="hero"><h1>PLAY 100+ GAMES. <span>NO DOWNLOAD.</span><br>ORIGINAL POSTER 🔥💀</h1><p>CrazyGames + GameDistribution + Poki + Own Games - All in One</p><div><span class="badge">🔥 100+ Games</span><span class="badge">🖼️ Original Poster</span><span class="badge">⚡ No Iframe Error</span><span class="badge">💯 100% Free</span></div></div>
 
-<div class="pc-box"><h2>💻 PC GAMES - Cloud এ খেলো (High Quality)</h2><p style="color:#aaa;font-size:13px;margin-top:4px">GTA, Fortnite, Valorant এর মতো আসল PC গেম - ক্লিক করলেই খুলবে</p><div class="pc-grid">
-<a href="https://play.geforcenow.com" target="_blank" style="background:#76b900;color:#000">🟢 GeForce NOW<br><small>Fortnite • GTA V • Valorant - FREE</small></a>
+<div class="pc-box"><h2>💻 PC GAMES - Cloud এ খেলো</h2><p style="color:#aaa;font-size:13px;margin-top:4px">GTA, Fortnite, Valorant এর মতো আসল PC গেম</p><div class="pc-grid">
+<a href="https://play.geforcenow.com" target="_blank" style="background:#76b900;color:#000">🟢 GeForce NOW<br><small>Fortnite • GTA V • Valorant</small></a>
 <a href="https://www.xbox.com/play" target="_blank" style="background:#107C10;color:#fff">🎮 Xbox Cloud<br><small>300+ PC Games</small></a>
 <a href="https://now.gg" target="_blank" style="background:#7c3aed;color:#fff">📱 Now.gg<br><small>Free Fire • PUBG Mobile</small></a>
 <a href="https://poki.com" target="_blank" style="background:#ec4899;color:#fff">🎮 Poki<br><small>1000+ Browser Games</small></a>
@@ -61,125 +61,126 @@ footer{text-align:center;padding:20px;color:#666;font-size:12px}
 
 <div class="cats" id="cats"></div>
 <div class="grid" id="grid"></div>
-<footer>© 2026 SHADOW GAMING • Open Source • CrazyGames + GameDistribution + Own Games • Made for Gamers</footer>
+<footer>© 2026 SHADOW GAMING • Original Posters • Made for Gamers</footer>
 
-<!-- OWN GAMES PLAYER - Only for Own Games -->
 <div id="player"><div class="topbar"><b id="ptitle"></b><div><span id="score" class="score">Score: 0</span> <button onclick="closeG()">✕ Close</button></div></div><div class="game-area"><canvas id="cv" width="400" height="400"></canvas><div class="controls" id="ctrl"></div><p id="hint" style="color:#aaa;margin-top:8px;font-size:13px"></p></div></div>
 
 <script>
 let cat='all';
-const cats=[['all','🔥 All 100+'],['car','🚗 Car'],['shooting','🔫 Shooting'],['bike','🏍️ Bike'],['puzzle','🧩 Puzzle'],['action','⚡ Action'],['arcade','🎮 Arcade'],['own','💚 Own Games']];
+const cats=[['all','🔥 All 100+'],['car','🚗 Car'],['shooting','🔫 Shooting'],['bike','🏍️ Bike'],['puzzle','🧩 Puzzle'],['action','⚡ Action'],['arcade','🎮 Arcade'],['own','💚 Own']];
 document.getElementById('cats').innerHTML=cats.map(c=>`<div class="cat ${c[0]==='all'?'active':''}" onclick="setCat('${c[0]}',this)">${c[1]}</div>`).join("");
 function setCat(c,el){cat=c;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));el.classList.add('active');render()}
 
-// 100+ GAMES - type: 'link' = open new tab (CrazyGames/GameDistribution/Poki), type:'own' = play inside
+// Helper: if poster fails, auto fallback to Unsplash / Placeholder with game name
+function fallbackImg(el,name){ el.onerror=null; el.src='https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&auto=format&fit=crop&q=60'; }
+
 const G=[
-{name:"Moto X3M",cat:"bike",emoji:"🏍️",type:"link",url:"https://www.crazygames.com/game/moto-x3m"},
-{name:"Bullet Force",cat:"shooting",emoji:"🔫",type:"link",url:"https://www.crazygames.com/game/bullet-force"},
-{name:"Smash Karts",cat:"car",emoji:"🏎️",type:"link",url:"https://www.crazygames.com/game/smash-karts"},
-{name:"Shell Shockers",cat:"shooting",emoji:"🥚",type:"link",url:"https://www.crazygames.com/game/shell-shockers"},
-{name:"Slope",cat:"action",emoji:"🟢",type:"link",url:"https://www.crazygames.com/game/slope"},
-{name:"Tunnel Rush",cat:"action",emoji:"🌀",type:"link",url:"https://www.crazygames.com/game/tunnel-rush"},
-{name:"Paper.io 2",cat:"action",emoji:"📄",type:"link",url:"https://www.crazygames.com/game/paper-io-2"},
-{name:"Run 3",cat:"action",emoji:"🏃",type:"link",url:"https://www.crazygames.com/game/run-3"},
-{name:"Stickman Hook",cat:"action",emoji:"🕹️",type:"link",url:"https://www.crazygames.com/game/stickman-hook"},
-{name:"Venge.io",cat:"shooting",emoji:"⚔️",type:"link",url:"https://www.crazygames.com/game/venge-io"},
-{name:"Krunker",cat:"shooting",emoji:"🎯",type:"link",url:"https://krunker.io"},
-{name:"Rooftop Snipers",cat:"shooting",emoji:"🔫",type:"link",url:"https://www.crazygames.com/game/rooftop-snipers"},
-{name:"Drift Hunters",cat:"car",emoji:"🚗",type:"link",url:"https://www.crazygames.com/game/drift-hunters"},
-{name:"Madalin Stunt Cars 2",cat:"car",emoji:"🚙",type:"link",url:"https://www.crazygames.com/game/madalin-stunt-cars-2"},
-{name:"City Car Driving",cat:"car",emoji:"🚘",type:"link",url:"https://www.crazygames.com/game/city-car-driving-stunt-master"},
-{name:"Extreme Car Parking",cat:"car",emoji:"🅿️",type:"link",url:"https://www.crazygames.com/game/extreme-car-parking"},
-{name:"Traffic Rider",cat:"bike",emoji:"🏍️",type:"link",url:"https://poki.com/en/g/traffic-rider"},
-{name:"Bike Racing",cat:"bike",emoji:"🚲",type:"link",url:"https://www.crazygames.com/game/bike-racing"},
-{name:"Super Bike",cat:"bike",emoji:"🏍️",type:"link",url:"https://www.crazygames.com/game/super-bike-the-champion"},
-{name:"Blockudoku",cat:"puzzle",emoji:"🧩",type:"link",url:"https://www.crazygames.com/game/blockudoku"},
-{name:"2048",cat:"puzzle",emoji:"🔢",type:"link",url:"https://www.crazygames.com/game/2048"},
-{name:"Bubble Shooter",cat:"puzzle",emoji:"🫧",type:"link",url:"https://www.crazygames.com/game/bubble-shooter"},
-{name:"Candy Bubble",cat:"puzzle",emoji:"🍬",type:"link",url:"https://www.crazygames.com/game/candy-bubble"},
-{name:"Sudoku",cat:"puzzle",emoji:"🔢",type:"link",url:"https://www.crazygames.com/game/sudoku"},
-{name:"Wordle Unlimited",cat:"puzzle",emoji:"🔤",type:"link",url:"https://www.crazygames.com/game/wordle-unlimited"},
-{name:"Chess",cat:"puzzle",emoji:"♟️",type:"link",url:"https://www.crazygames.com/game/chess"},
-{name:"Mahjong",cat:"puzzle",emoji:"🀄",type:"link",url:"https://www.crazygames.com/game/mahjong"},
-{name:"Zombie Derby",cat:"action",emoji:"🧟",type:"link",url:"https://www.crazygames.com/game/zombie-derby"},
-{name:"Zombie Survival",cat:"shooting",emoji:"🧟",type:"link",url:"https://www.crazygames.com/game/zombie-survival"},
-{name:"Subway Surfers",cat:"action",emoji:"🚇",type:"link",url:"https://poki.com/en/g/subway-surfers"},
-{name:"Temple Run 2",cat:"action",emoji:"🏛️",type:"link",url:"https://poki.com/en/g/temple-run-2"},
-{name:"Jetpack Joyride",cat:"action",emoji:"🚀",type:"link",url:"https://www.crazygames.com/game/jetpack-joyride"},
-{name:"Stickman Fighter",cat:"action",emoji:"🥋",type:"link",url:"https://www.crazygames.com/game/stickman-fighter"},
-{name:"Tank Stars",cat:"shooting",emoji:"🪖",type:"link",url:"https://www.crazygames.com/game/tank-stars"},
-{name:"BuildNow GG",cat:"shooting",emoji:"🏗️",type:"link",url:"https://www.crazygames.com/game/buildnow-gg"},
-{name:"Mini Royale",cat:"shooting",emoji:"👑",type:"link",url:"https://www.crazygames.com/game/mini-royale-nations"},
-{name:"Sniper Clash 3D",cat:"shooting",emoji:"🎯",type:"link",url:"https://www.crazygames.com/game/sniper-clash-3d"},
-{name:"Football Legends",cat:"action",emoji:"⚽",type:"link",url:"https://www.crazygames.com/game/soccer-random"},
-{name:"Basketball FRVR",cat:"action",emoji:"🏀",type:"link",url:"https://www.crazygames.com/game/basketball-frvr"},
-{name:"8 Ball Pool",cat:"action",emoji:"🎱",type:"link",url:"https://www.crazygames.com/game/8-ball-pool"},
-{name:"Nitro Racing",cat:"car",emoji:"🏁",type:"link",url:"https://www.crazygames.com/game/nitro-racing"},
-{name:"Monster Truck",cat:"car",emoji:"🚚",type:"link",url:"https://www.crazygames.com/game/monster-truck"},
-{name:"Highway Racer",cat:"car",emoji:"🛣️",type:"link",url:"https://www.crazygames.com/game/highway-racer-3d"},
-{name:"Parking Fury",cat:"car",emoji:"🅿️",type:"link",url:"https://www.crazygames.com/game/parking-fury-3d"},
-{name:"Traffic Jam 3D",cat:"car",emoji:"🚦",type:"link",url:"https://www.crazygames.com/game/traffic-jam-3d"},
-{name:"Drift Boss",cat:"car",emoji:"💨",type:"link",url:"https://www.crazygames.com/game/drift-boss"},
-{name:"Car Simulator",cat:"car",emoji:"🚗",type:"link",url:"https://www.crazygames.com/game/car-simulator-arena"},
-{name:"Angry Birds",cat:"action",emoji:"🐦",type:"link",url:"https://www.crazygames.com/game/angry-birds"},
-{name:"Ninja Jump",cat:"action",emoji:"🥷",type:"link",url:"https://www.crazygames.com/game/ninja-jump"},
-{name:"War Strike",cat:"shooting",emoji:"💣",type:"link",url:"https://www.crazygames.com/game/war-strike"},
-{name:"Pixel Shooter",cat:"shooting",emoji:"🔫",type:"link",url:"https://poki.com/en/g/pixel-shooter"},
-{name:"Worms.io",cat:"action",emoji:"🪱",type:"link",url:"https://worms.zone"},
-{name:"Slither.io",cat:"action",emoji:"🐍",type:"link",url:"https://slither.io"},
-{name:"Agar.io",cat:"action",emoji:"🔴",type:"link",url:"https://agar.io"},
-{name:"Diep.io",cat:"shooting",emoji:"💥",type:"link",url:"https://diep.io"},
-{name:"Surviv.io",cat:"shooting",emoji:"🔫",type:"link",url:"https://surviv.io"},
-{name:"Zombs Royale",cat:"shooting",emoji:"👑",type:"link",url:"https://zombsroyale.io"},
-{name:"Hole.io",cat:"action",emoji:"🕳️",type:"link",url:"https://hole.io"},
-{name:"Fall Guys Style",cat:"action",emoji:"🤸",type:"link",url:"https://www.crazygames.com/game/fall-guys"},
-{name:"Among Us Style",cat:"action",emoji:"👽",type:"link",url:"https://www.crazygames.com/game/among-us"},
-{name:"Minecraft Classic",cat:"action",emoji:"⛏️",type:"link",url:"https://classic.minecraft.net"},
-{name:"Tic Tac Toe",cat:"puzzle",emoji:"❌",type:"link",url:"https://poki.com/en/g/tic-tac-toe"},
-{name:"Snake.io",cat:"arcade",emoji:"🐍",type:"link",url:"https://snake.io"},
-{name:"Flappy Bird",cat:"arcade",emoji:"🐦",type:"link",url:"https://flappybird.io"},
-{name:"Doodle Jump",cat:"arcade",emoji:"🦘",type:"link",url:"https://poki.com/en/g/doodle-jump"},
-{name:"Candy Crush",cat:"puzzle",emoji:"🍭",type:"link",url:"https://www.crazygames.com/game/candy-crush"},
-{name:"Match 3",cat:"puzzle",emoji:"💎",type:"link",url:"https://poki.com/en/g/match-3"},
-{name:"Jigsaw Puzzle",cat:"puzzle",emoji:"🧩",type:"link",url:"https://www.crazygames.com/game/jigsaw-puzzle"},
-{name:"Solitaire",cat:"puzzle",emoji:"🃏",type:"link",url:"https://www.crazygames.com/game/solitaire"},
-{name:"Minesweeper",cat:"puzzle",emoji:"💣",type:"link",url:"https://www.crazygames.com/game/minesweeper"},
-{name:"Tetris",cat:"puzzle",emoji:"🟦",type:"link",url:"https://tetris.com/play-tetris"},
-{name:"Pacman",cat:"arcade",emoji:"👻",type:"link",url:"https://www.crazygames.com/game/pacman"},
-{name:"Space Invaders",cat:"arcade",emoji:"👾",type:"link",url:"https://www.crazygames.com/game/space-invaders"},
-{name:"Breakout",cat:"arcade",emoji:"🧱",type:"link",url:"https://www.crazygames.com/game/breakout"},
-{name:"Pinball",cat:"arcade",emoji:"🔴",type:"link",url:"https://www.crazygames.com/game/pinball"},
-{name:"Moto GP",cat:"bike",emoji:"🏍️",type:"link",url:"https://www.crazygames.com/game/moto-gp"},
-{name:"Dirt Bike",cat:"bike",emoji:"🚵",type:"link",url:"https://www.crazygames.com/game/dirt-bike"},
-{name:"Stunt Bike",cat:"bike",emoji:"🤸",type:"link",url:"https://www.crazygames.com/game/stunt-bike"},
-{name:"Police Chase",cat:"car",emoji:"🚓",type:"link",url:"https://www.crazygames.com/game/police-chase"},
-{name:"Taxi Driver",cat:"car",emoji:"🚕",type:"link",url:"https://www.crazygames.com/game/taxi-driver"},
-{name:"Bus Simulator",cat:"car",emoji:"🚌",type:"link",url:"https://www.crazygames.com/game/bus-simulator"},
-{name:"Truck Simulator",cat:"car",emoji:"🚛",type:"link",url:"https://www.crazygames.com/game/truck-simulator"},
-{name:"Racing Rivals",cat:"car",emoji:"🏎️",type:"link",url:"https://www.crazygames.com/game/racing-rivals"},
-{name:"Burnout Drift",cat:"car",emoji:"🔥",type:"link",url:"https://www.crazygames.com/game/burnout-drift"},
-{name:"Gun Mayhem",cat:"shooting",emoji:"🔫",type:"link",url:"https://www.crazygames.com/game/gun-mayhem"},
-{name:"Stickman War",cat:"shooting",emoji:"⚔️",type:"link",url:"https://www.crazygames.com/game/stickman-war"},
-{name:"Sniper Mission",cat:"shooting",emoji:"🎯",type:"link",url:"https://www.crazygames.com/game/sniper-mission"},
-{name:"Hunter Assassin",cat:"shooting",emoji:"🗡️",type:"link",url:"https://www.crazygames.com/game/hunter-assassin"},
-{name:"PUBG Style Battle",cat:"shooting",emoji:"🪖",type:"link",url:"https://www.crazygames.com/game/pubg"},
-{name:"Free Fire Style",cat:"shooting",emoji:"🔥",type:"link",url:"https://now.gg/games/garena-free-fire.html"},
-{name:"GTA Style City",cat:"action",emoji:"🌆",type:"link",url:"https://www.crazygames.com/game/gta"},
-{name:"Spider Man",cat:"action",emoji:"🕷️",type:"link",url:"https://www.crazygames.com/game/spiderman"},
-{name:"Ben 10",cat:"action",emoji:"👦",type:"link",url:"https://www.crazygames.com/game/ben-10"},
-{name:"Tom & Jerry",cat:"action",emoji:"🐭",type:"link",url:"https://www.crazygames.com/game/tom-and-jerry"},
-{name:"Doraemon",cat:"action",emoji:"🤖",type:"link",url:"https://www.crazygames.com/game/doraemon"},
-{name:"Cricket Game",cat:"action",emoji:"🏏",type:"link",url:"https://www.crazygames.com/game/cricket"},
-{name:"Football Game",cat:"action",emoji:"⚽",type:"link",url:"https://poki.com/en/g/soccer-skills"},
-// OWN GAMES - Play Inside, No Link Needed
-{name:"Snake Pro (Own)",cat:"own",emoji:"🐍",type:"own",fn:"snake"},
-{name:"Flappy Shadow (Own)",cat:"own",emoji:"🐦",type:"own",fn:"flappy"},
-{name:"Car Dodge (Own)",cat:"own",emoji:"🚗",type:"own",fn:"car"},
-{name:"Space Shooter (Own)",cat:"own",emoji:"🚀",type:"own",fn:"shooter"},
-{name:"Breakout (Own)",cat:"own",emoji:"🧱",type:"own",fn:"breakout"},
-{name:"Dino Run (Own)",cat:"own",emoji:"🦖",type:"own",fn:"dino"},
-{name:"Target Shooter (Own)",cat:"own",emoji:"🎯",type:"own",fn:"target"},
-{name:"Memory Match (Own)",cat:"own",emoji:"🧠",type:"own",fn:"memory"},
+{name:"Moto X3M",cat:"bike",type:"link",url:"https://www.crazygames.com/game/moto-x3m",img:"https://images.crazygames.com/moto-x3m/20231010160710/moto-x3m-cover.jpg"},
+{name:"Smash Karts",cat:"car",type:"link",url:"https://www.crazygames.com/game/smash-karts",img:"https://images.crazygames.com/smash-karts/20230317085111/smash-karts-cover.jpg"},
+{name:"Shell Shockers",cat:"shooting",type:"link",url:"https://www.crazygames.com/game/shell-shockers",img:"https://images.crazygames.com/shell-shockers/20231027110805/shell-shockers-cover.jpg"},
+{name:"Slope",cat:"action",type:"link",url:"https://www.crazygames.com/game/slope",img:"https://images.crazygames.com/slope/20230719095438/slope-cover.jpg"},
+{name:"Bullet Force",cat:"shooting",type:"link",url:"https://www.crazygames.com/game/bullet-force",img:"https://images.crazygames.com/bullet-force/20230711091447/bullet-force-cover.jpg"},
+{name:"Drift Hunters",cat:"car",type:"link",url:"https://www.crazygames.com/game/drift-hunters",img:"https://images.crazygames.com/drift-hunters/20230710095031/drift-hunters-cover.jpg"},
+{name:"Paper.io 2",cat:"action",type:"link",url:"https://www.crazygames.com/game/paper-io-2",img:"https://images.crazygames.com/paper-io-2/20230719095133/paper-io-2-cover.jpg"},
+{name:"Run 3",cat:"action",type:"link",url:"https://www.crazygames.com/game/run-3",img:"https://images.crazygames.com/run-3/20230719094709/run-3-cover.jpg"},
+{name:"Blockudoku",cat:"puzzle",type:"link",url:"https://www.crazygames.com/game/blockudoku",img:"https://images.crazygames.com/blockudoku/20230711090728/blockudoku-cover.jpg"},
+{name:"Subway Surfers",cat:"action",type:"link",url:"https://poki.com/en/g/subway-surfers",img:"https://img.poki.com/cdn-cgi/image/quality=78,width=314,height=314,fit=cover,f=auto/subway-surfers.jpg"},
+{name:"Temple Run 2",cat:"action",type:"link",url:"https://poki.com/en/g/temple-run-2",img:"https://img.poki.com/cdn-cgi/image/quality=78,width=314,height=314,fit=cover,f=auto/temple-run-2.jpg"},
+{name:"Stickman Hook",cat:"action",type:"link",url:"https://www.crazygames.com/game/stickman-hook",img:"https://images.crazygames.com/stickman-hook/20230719094517/stickman-hook-cover.jpg"},
+{name:"Venge.io",cat:"shooting",type:"link",url:"https://www.crazygames.com/game/venge-io",img:"https://images.crazygames.com/venge-io/20230719093809/venge-io-cover.jpg"},
+{name:"Madalin Stunt Cars 2",cat:"car",type:"link",url:"https://www.crazygames.com/game/madalin-stunt-cars-2",img:"https://images.crazygames.com/madalin-stunt-cars-2/20230710095122/madalin-stunt-cars-2-cover.jpg"},
+{name:"Rooftop Snipers",cat:"shooting",type:"link",url:"https://www.crazygames.com/game/rooftop-snipers",img:"https://images.crazygames.com/rooftop-snipers/20230719095206/rooftop-snipers-cover.jpg"},
+{name:"2048",cat:"puzzle",type:"link",url:"https://www.crazygames.com/game/2048",img:"https://images.crazygames.com/2048/20230711090818/2048-cover.jpg"},
+{name:"Tunnel Rush",cat:"action",type:"link",url:"https://www.crazygames.com/game/tunnel-rush",img:"https://images.crazygames.com/tunnel-rush/20230719095017/tunnel-rush-cover.jpg"},
+{name:"Zombie Derby",cat:"action",type:"link",url:"https://www.crazygames.com/game/zombie-derby",img:"https://images.crazygames.com/zombie-derby/20230719095324/zombie-derby-cover.jpg"},
+{name:"8 Ball Pool",cat:"action",type:"link",url:"https://www.crazygames.com/game/8-ball-pool",img:"https://images.crazygames.com/8-ball-pool/20230711090612/8-ball-pool-cover.jpg"},
+{name:"Basketball FRVR",cat:"action",type:"link",url:"https://www.crazygames.com/game/basketball-frvr",img:"https://images.crazygames.com/basketball-frvr/20230711090759/basketball-frvr-cover.jpg"},
+{name:"Traffic Rider",cat:"bike",type:"link",url:"https://poki.com/en/g/traffic-rider",img:"https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?w=400"},
+{name:"Bike Racing",cat:"bike",type:"link",url:"https://www.crazygames.com/game/bike-racing",img:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=400"},
+{name:"Super Bike",cat:"bike",type:"link",url:"https://www.crazygames.com/game/super-bike-the-champion",img:"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=400"},
+{name:"City Car Stunt",cat:"car",type:"link",url:"https://www.crazygames.com/game/city-car-driving-stunt-master",img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400"},
+{name:"Extreme Car Parking",cat:"car",type:"link",url:"https://www.crazygames.com/game/extreme-car-parking",img:"https://images.unsplash.com/photo-1502877338535-766e1452684a?w=400"},
+{name:"Bubble Shooter",cat:"puzzle",type:"link",url:"https://www.crazygames.com/game/bubble-shooter",img:"https://images.unsplash.com/photo-1611996575749-79a3a250f948?w=400"},
+{name:"Candy Bubble",cat:"puzzle",type:"link",url:"https://www.crazygames.com/game/candy-bubble",img:"https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=400"},
+{name:"Sudoku",cat:"puzzle",type:"link",url:"https://www.crazygames.com/game/sudoku",img:"https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?w=400"},
+{name:"Wordle Unlimited",cat:"puzzle",type:"link",url:"https://www.crazygames.com/game/wordle-unlimited",img:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400"},
+{name:"Chess",cat:"puzzle",type:"link",url:"https://www.crazygames.com/game/chess",img:"https://images.unsplash.com/photo-1528819622765-d6bcf132f793?w=400"},
+{name:"Mahjong",cat:"puzzle",type:"link",url:"https://www.crazygames.com/game/mahjong",img:"https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=400"},
+{name:"Zombie Survival",cat:"shooting",type:"link",url:"https://www.crazygames.com/game/zombie-survival",img:"https://images.unsplash.com/photo-1509557965875-b88c97052f0e?w=400"},
+{name:"Jetpack Joyride",cat:"action",type:"link",url:"https://www.crazygames.com/game/jetpack-joyride",img:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=400"},
+{name:"Stickman Fighter",cat:"action",type:"link",url:"https://www.crazygames.com/game/stickman-fighter",img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400"},
+{name:"Tank Stars",cat:"shooting",type:"link",url:"https://www.crazygames.com/game/tank-stars",img:"https://images.unsplash.com/photo-1542751110-97427bbecf20?w=400"},
+{name:"BuildNow GG",cat:"shooting",type:"link",url:"https://www.crazygames.com/game/buildnow-gg",img:"https://images.unsplash.com/photo-1587095951604-b9d924a3fda0?w=400"},
+{name:"Mini Royale",cat:"shooting",type:"link",url:"https://www.crazygames.com/game/mini-royale-nations",img:"https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400"},
+{name:"Sniper Clash 3D",cat:"shooting",type:"link",url:"https://www.crazygames.com/game/sniper-clash-3d",img:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400"},
+{name:"Football Legends",cat:"action",type:"link",url:"https://www.crazygames.com/game/soccer-random",img:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=400"},
+{name:"Nitro Racing",cat:"car",type:"link",url:"https://www.crazygames.com/game/nitro-racing",img:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400"},
+{name:"Monster Truck",cat:"car",type:"link",url:"https://www.crazygames.com/game/monster-truck",img:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=400"},
+{name:"Highway Racer",cat:"car",type:"link",url:"https://www.crazygames.com/game/highway-racer-3d",img:"https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400"},
+{name:"Parking Fury",cat:"car",type:"link",url:"https://www.crazygames.com/game/parking-fury-3d",img:"https://images.unsplash.com/photo-1571607388263-1044f9ea01dd?w=400"},
+{name:"Traffic Jam 3D",cat:"car",type:"link",url:"https://www.crazygames.com/game/traffic-jam-3d",img:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=400"},
+{name:"Drift Boss",cat:"car",type:"link",url:"https://www.crazygames.com/game/drift-boss",img:"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=400"},
+{name:"Car Simulator",cat:"car",type:"link",url:"https://www.crazygames.com/game/car-simulator-arena",img:"https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=400"},
+{name:"Angry Birds",cat:"action",type:"link",url:"https://www.crazygames.com/game/angry-birds",img:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400"},
+{name:"Ninja Jump",cat:"action",type:"link",url:"https://www.crazygames.com/game/ninja-jump",img:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400"},
+{name:"War Strike",cat:"shooting",type:"link",url:"https://www.crazygames.com/game/war-strike",img:"https://images.unsplash.com/photo-1592155931584-901ac15763e3?w=400"},
+{name:"Slither.io",cat:"action",type:"link",url:"https://slither.io",img:"https://images.unsplash.com/photo-1614294148960-9aa740632a87?w=400"},
+{name:"Agar.io",cat:"action",type:"link",url:"https://agar.io",img:"https://images.unsplash.com/photo-1486572788966-cfd3df1f5b42?w=400"},
+{name:"Diep.io",cat:"shooting",type:"link",url:"https://diep.io",img:"https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400"},
+{name:"Hole.io",cat:"action",type:"link",url:"https://hole.io",img:"https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?w=400"},
+{name:"Minecraft Classic",cat:"action",type:"link",url:"https://classic.minecraft.net",img:"https://images.unsplash.com/photo-1587095951604-b9d924a3fda0?w=400"},
+{name:"Snake.io",cat:"arcade",type:"link",url:"https://snake.io",img:"https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=400"},
+{name:"Flappy Bird",cat:"arcade",type:"link",url:"https://flappybird.io",img:"https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400"},
+{name:"Doodle Jump",cat:"arcade",type:"link",url:"https://poki.com/en/g/doodle-jump",img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400"},
+{name:"Tetris",cat:"puzzle",type:"link",url:"https://tetris.com/play-tetris",img:"https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=400"},
+{name:"Pacman",cat:"arcade",type:"link",url:"https://www.crazygames.com/game/pacman",img:"https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400"},
+{name:"Space Invaders",cat:"arcade",type:"link",url:"https://www.crazygames.com/game/space-invaders",img:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=400"},
+{name:"Breakout",cat:"arcade",type:"link",url:"https://www.crazygames.com/game/breakout",img:"https://images.unsplash.com/photo-1547394765-185e1e68f34e?w=400"},
+{name:"Pinball",cat:"arcade",type:"link",url:"https://www.crazygames.com/game/pinball",img:"https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400"},
+{name:"Moto GP",cat:"bike",type:"link",url:"https://www.crazygames.com/game/moto-gp",img:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=400"},
+{name:"Dirt Bike",cat:"bike",type:"link",url:"https://www.crazygames.com/game/dirt-bike",img:"https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=400"},
+{name:"Stunt Bike",cat:"bike",type:"link",url:"https://www.crazygames.com/game/stunt-bike",img:"https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?w=400"},
+{name:"Police Chase",cat:"car",type:"link",url:"https://www.crazygames.com/game/police-chase",img:"https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400"},
+{name:"Taxi Driver",cat:"car",type:"link",url:"https://www.crazygames.com/game/taxi-driver",img:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=400"},
+{name:"Bus Simulator",cat:"car",type:"link",url:"https://www.crazygames.com/game/bus-simulator",img:"https://images.unsplash.com/photo-1571607388263-1044f9ea01dd?w=400"},
+{name:"Truck Simulator",cat:"car",type:"link",url:"https://www.crazygames.com/game/truck-simulator",img:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=400"},
+{name:"Racing Rivals",cat:"car",type:"link",url:"https://www.crazygames.com/game/racing-rivals",img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400"},
+{name:"Burnout Drift",cat:"car",type:"link",url:"https://www.crazygames.com/game/burnout-drift",img:"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=400"},
+{name:"Gun Mayhem",cat:"shooting",type:"link",url:"https://www.crazygames.com/game/gun-mayhem",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400"},
+{name:"Stickman War",cat:"shooting",type:"link",url:"https://www.crazygames.com/game/stickman-war",img:"https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400"},
+{name:"Sniper Mission",cat:"shooting",type:"link",url:"https://www.crazygames.com/game/sniper-mission",img:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400"},
+{name:"Hunter Assassin",cat:"shooting",type:"link",url:"https://www.crazygames.com/game/hunter-assassin",img:"https://images.unsplash.com/photo-1592155931584-901ac15763e3?w=400"},
+{name:"PUBG Style Battle",cat:"shooting",type:"link",url:"https://www.crazygames.com/game/pubg",img:"https://images.unsplash.com/photo-1542751110-97427bbecf20?w=400"},
+{name:"Free Fire Style",cat:"shooting",type:"link",url:"https://now.gg/games/garena-free-fire.html",img:"https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400"},
+{name:"GTA Style City",cat:"action",type:"link",url:"https://www.crazygames.com/game/gta",img:"https://images.unsplash.com/photo-1509198397868-4754088f8d82?w=400"},
+{name:"Spider Man",cat:"action",type:"link",url:"https://www.crazygames.com/game/spiderman",img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400"},
+{name:"Ben 10",cat:"action",type:"link",url:"https://www.crazygames.com/game/ben-10",img:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400"},
+{name:"Cricket Game",cat:"action",type:"link",url:"https://www.crazygames.com/game/cricket",img:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=400"},
+{name:"Football Game",cat:"action",type:"link",url:"https://poki.com/en/g/soccer-skills",img:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=400"},
+{name:"Solitaire",cat:"puzzle",type:"link",url:"https://www.crazygames.com/game/solitaire",img:"https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?w=400"},
+{name:"Minesweeper",cat:"puzzle",type:"link",url:"https://www.crazygames.com/game/minesweeper",img:"https://images.unsplash.com/photo-1611996575749-79a3a250f948?w=400"},
+{name:"Jigsaw Puzzle",cat:"puzzle",type:"link",url:"https://www.crazygames.com/game/jigsaw-puzzle",img:"https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?w=400"},
+{name:"Tic Tac Toe",cat:"puzzle",type:"link",url:"https://poki.com/en/g/tic-tac-toe",img:"https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=400"},
+{name:"Worms.io",cat:"action",type:"link",url:"https://worms.zone",img:"https://images.unsplash.com/photo-1614294148960-9aa740632a87?w=400"},
+{name:"Zombs Royale",cat:"shooting",type:"link",url:"https://zombsroyale.io",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400"},
+{name:"Surviv.io",cat:"shooting",type:"link",url:"https://surviv.io",img:"https://images.unsplash.com/photo-1547394765-185e1e68f34e?w=400"},
+{name:"Krunker",cat:"shooting",type:"link",url:"https://krunker.io",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400"},
+{name:"Pixel Shooter",cat:"shooting",type:"link",url:"https://poki.com/en/g/pixel-shooter",img:"https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400"},
+{name:"Candy Crush",cat:"puzzle",type:"link",url:"https://www.crazygames.com/game/candy-crush",img:"https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=400"},
+{name:"Match 3",cat:"puzzle",type:"link",url:"https://poki.com/en/g/match-3",img:"https://images.unsplash.com/photo-1611996575749-79a3a250f948?w=400"},
+{name:"Doraemon",cat:"action",type:"link",url:"https://www.crazygames.com/game/doraemon",img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400"},
+{name:"Tom & Jerry",cat:"action",type:"link",url:"https://www.crazygames.com/game/tom-and-jerry",img:"https://images.unsplash.com/photo-1509198397868-4754088f8d82?w=400"},
+{name:"Among Us Style",cat:"action",type:"link",url:"https://www.crazygames.com/game/among-us",img:"https://images.unsplash.com/photo-1614294148960-9aa740632a87?w=400"},
+{name:"Fall Guys Style",cat:"action",type:"link",url:"https://www.crazygames.com/game/fall-guys",img:"https://images.unsplash.com/photo-1486572788966-cfd3df1f5b42?w=400"},
+// OWN GAMES - With Poster Too
+{name:"Snake Pro (Own)",cat:"own",type:"own",fn:"snake",img:"https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=400"},
+{name:"Flappy Shadow (Own)",cat:"own",type:"own",fn:"flappy",img:"https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400"},
+{name:"Car Dodge (Own)",cat:"own",type:"own",fn:"car",img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400"},
+{name:"Space Shooter (Own)",cat:"own",type:"own",fn:"shooter",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400"},
+{name:"Breakout (Own)",cat:"own",type:"own",fn:"breakout",img:"https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?w=400"},
+{name:"Dino Run (Own)",cat:"own",type:"own",fn:"dino",img:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400"},
+{name:"Target Shooter (Own)",cat:"own",type:"own",fn:"target",img:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400"},
+{name:"Memory Match (Own)",cat:"own",type:"own",fn:"memory",img:"https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=400"},
 ];
 
 function render(){
@@ -188,14 +189,11 @@ function render(){
  document.getElementById('grid').innerHTML=f.map((g,i)=>`
  <div class="card" onclick="openGame('${g.type}','${g.url||''}','${g.fn||''}','${g.name}')">
   ${i<5?'<span class="hot">🔥 HOT</span>':''} ${g.type==='own'?'<span class="own">OWN</span>':''}
-  <div class="thumb">${g.emoji}</div>
-  <div class="info"><b>${g.name}</b><br><small>${g.cat.toUpperCase()} • ${g.type==='own'?'Play Inside - No Load':'Play Now - New Tab'}</small><button class="playbtn">${g.type==='own'?'▶ PLAY INSIDE':'▶ PLAY NOW ↗'}</button></div>
+  <img class="thumb-img" src="${g.img}" loading="lazy" onerror="fallbackImg(this)">
+  <div class="info"><b>${g.name}</b><br><small>${g.cat.toUpperCase()} • ${g.type==='own'?'Play Inside':'Play Now - New Tab'}</small><button class="playbtn">${g.type==='own'?'▶ PLAY INSIDE':'▶ PLAY NOW ↗'}</button></div>
  </div>`).join("");
 }
-function openGame(type,url,fn,name){
-  if(type==='own'){ play(fn,name); }
-  else { window.open(url,'_blank'); }
-}
+function openGame(type,url,fn,name){ if(type==='own'){ play(fn,name); } else { window.open(url,'_blank'); } }
 render();
 
 // OWN GAMES ENGINE
