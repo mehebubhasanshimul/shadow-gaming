@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHADOW GAMING - Play Free 50+ Games</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7c3aed">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#07070f;color:#fff;overflow-x:hidden}
+canvas#bg{position:fixed;inset:0;z-index:-1}
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,20,.85);backdrop-filter:blur(12px);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2a44}
+.logo-wrap{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-box{width:46px;height:46px;background:linear-gradient(135deg,#7c3aed,#ec4899,#22d3ee);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;animation:spinPulse 3s infinite;box-shadow:0 0 25px #7c3aed}
+@keyframes spinPulse{0%{transform:rotate(0) scale(1)}50%{transform:rotate(10deg) scale(1.1);box-shadow:0 0 40px #ec4899}100%{transform:rotate(0) scale(1)}}
+.logo-text{font-size:24px;font-weight:900;letter-spacing:1px}
+.logo-text span{background:linear-gradient(90deg,#a78bfa,#ec4899,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glow 2s infinite alternate}
+@keyframes glow{from{filter:drop-shadow(0 0 5px #7c3aed)}to{filter:drop-shadow(0 0 15px #ec4899)}}
+.search{padding:10px 16px;border-radius:25px;border:1px solid #333;background:#1a1a2e;color:#fff;width:220px;outline:none}
+.hero{text-align:center;padding:36px 16px 10px}
+.hero h1{font-size:38px;font-weight:900;line-height:1.1}
+.hero h1 span{background:linear-gradient(90deg,#a78bfa,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#aaa;margin-top:8px}
+.badge{display:inline-block;background:#1e1e32;border:1px solid #7c3aed;padding:6px 14px;border-radius:20px;font-size:13px;margin:12px 4px}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:16px;scrollbar-width:none}
+.cat{background:#1a1a2e;border:1px solid #2a2a44;padding:9px 18px;border-radius:25px;cursor:pointer;white-space:nowrap;font-size:14px}
+.cat.active{background:linear-gradient(90deg,#7c3aed,#ec4899);border:none;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;padding:10px 18px 30px}
+.card{background:#131322;border:1px solid #23233a;border-radius:18px;overflow:hidden;cursor:pointer;transition:.2s;position:relative}
+.card:hover{transform:translateY(-5px) scale(1.02);border-color:#7c3aed;box-shadow:0 10px 30px rgba(124,58,237,.4)}
+.card img{width:100%;height:115px;object-fit:cover}
+.card .info{padding:11px}
+.card b{font-size:14px}
+.card small{color:#999;font-size:12px}
+.hot{position:absolute;top:8px;left:8px;background:#ef4444;color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;font-weight:bold}
+.new{position:absolute;top:8px;right:8px;background:#22c55e;color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;font-weight:bold}
+.playbtn{margin-top:8px;background:#7c3aed;color:#fff;border:none;width:100%;padding:8px;border-radius:10px;font-weight:bold;cursor:pointer}
+#player{position:fixed;inset:0;background:#000;z-index:100;display:none;flex-direction:column}
+#player iframe{flex:1;width:100%;border:none}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#12121f}
+.btn{border:none;padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:bold}
+.btn-f{background:#7c3aed;color:#fff}
+.btn-c{background:#ef4444;color:#fff}
+footer{text-align:center;padding:22px;color:#666;font-size:13px}
+@media(max-width:600px){.hero h1{font-size:28px}.search{width:140px}.logo-text{font-size:19px}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<header>
+<div class="logo-wrap"><div class="logo-box">👾</div><div class="logo-text">SHADOW <span>GAMING</span></div></div>
+<input class="search" id="search" placeholder="🔍 Search games..." oninput="render()">
+</header>
+<div class="hero">
+<h1>PLAY FREE. <span>NO DOWNLOAD.</span><br>JUST VIBES. 💀🔥</h1>
+<p>50+ Trending Games for Alpha Generation - Car • Shooting • Bike • Action</p>
+<div><span class="badge">🔥 12K Playing Now</span><span class="badge">⚡ No Login Needed</span><span class="badge">📱 Mobile + PC</span></div>
+</div>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+<footer>© 2026 SHADOW GAMING • Made for Gamers • Free Forever</footer>
+
+<div id="player"><div class="topbar"><b id="ptitle"></b><div><button class="btn btn-f" onclick="fs()">⛶ Fullscreen</button> <button class="btn btn-c" onclick="closeG()">✕ Close</button></div></div><iframe id="frame" allowfullscreen></iframe></div>
+
+<script>
+// Particle Background - Gaming Vibe
+const cv=document.getElementById('bg'),ctx=cv.getContext('2d');let W,H,parts=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;parts=Array.from({length:60},()=>({x:Math.random()*W,y:Math.random()*H,s:Math.random()*3+1,v:Math.random()*0.6+0.2,c:['#7c3aed','#ec4899','#22d3ee'][Math.floor(Math.random()*3)]}))}
+rs();addEventListener('resize',rs);
+(function loop(){ctx.clearRect(0,0,W,H);parts.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=H;ctx.fillStyle=p.c;ctx.globalAlpha=.6;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,7);ctx.fill()});requestAnimationFrame(loop)})();
+
+// 50 GAMES LIST
+const G=[
+["Moto X3M","bike","https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=400","https://www.crazygames.com/embed/moto-x3m"],
+["Bullet Force","shooting","https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400","https://www.crazygames.com/embed/bullet-force"],
+["City Car Stunt","car","https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400","https://www.crazygames.com/embed/city-car-driving-stunt-master"],
+["Blockudoku","puzzle","https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?w=400","https://www.crazygames.com/embed/blockudoku"],
+["Zombie Derby","action","https://images.unsplash.com/photo-1509198397868-4754088f8d82?w=400","https://www.crazygames.com/embed/zombie-derby"],
+["2048","puzzle","https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=400","https://www.crazygames.com/embed/2048"],
+["Sniper Clash 3D","shooting","https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400","https://www.crazygames.com/embed/sniper-clash-3d"],
+["Drift Hunters","car","https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400","https://www.crazygames.com/embed/drift-hunters"],
+["Smash Karts","car","https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?w=400","https://www.crazygames.com/embed/smash-karts"],
+["Shell Shockers","shooting","https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400","https://www.crazygames.com/embed/shell-shockers"],
+["Slope Run","action","https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400","https://www.crazygames.com/embed/slope"],
+["Tunnel Rush","action","https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400","https://www.crazygames.com/embed/tunnel-rush"],
+["Paper.io 2","action","https://images.unsplash.com/photo-1614294148960-9aa740632a87?w=400","https://www.crazygames.com/embed/paper-io-2"],
+["Run 3","action","https://images.unsplash.com/photo-1486572788966-cfd3df1f5b42?w=400","https://www.crazygames.com/embed/run-3"],
+["Stickman Hook","action","https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=400","https://www.crazygames.com/embed/stickman-hook"],
+["Venge.io","shooting","https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=400","https://www.crazygames.com/embed/venge-io"],
+["Krunker","shooting","https://images.unsplash.com/photo-1547394765-185e1e68f34e?w=400","https://www.crazygames.com/embed/krunker"],
+["Mini Royale","shooting","https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400","https://www.crazygames.com/embed/mini-royale-nations"],
+["BuildNow GG","shooting","https://images.unsplash.com/photo-1587095951604-b9d924a3fda0?w=400","https://www.crazygames.com/embed/buildnow-gg"],
+["Rooftop Snipers","shooting","https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=400","https://www.crazygames.com/embed/rooftop-snipers"],
+["Traffic Rider","bike","https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?w=400","https://www.crazygames.com/embed/traffic-rider"],
+["Bike Stunt Racing","bike","https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=400","https://www.crazygames.com/embed/bike-racing"],
+["Super Bike","bike","https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=400","https://www.crazygames.com/embed/super-bike-the-champion"],
+["Extreme Car Parking","car","https://images.unsplash.com/photo-1502877338535-766e1452684a?w=400","https://www.crazygames.com/embed/extreme-car-parking"],
+["Car Simulator","car","https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=400","https://www.crazygames.com/embed/car-simulator-arena"],
+["Madalin Stunt Cars","car","https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=400","https://www.crazygames.com/embed/madalin-stunt-cars-2"],
+["Real Drift","car","https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=400","https://www.crazygames.com/embed/drift-boss"],
+["Traffic Jam 3D","car","https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=400","https://www.crazygames.com/embed/traffic-jam-3d"],
+["Highway Racer","car","https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400","https://www.crazygames.com/embed/highway-racer-3d"],
+["Parking Fury","car","https://images.unsplash.com/photo-1571607388263-1044f9ea01dd?w=400","https://www.crazygames.com/embed/parking-fury-3d"],
+["Candy Crush Style","puzzle","https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=400","https://www.crazygames.com/embed/candy-bubble"],
+["Bubble Shooter","puzzle","https://images.unsplash.com/photo-1611996575749-79a3a250f948?w=400","https://www.crazygames.com/embed/bubble-shooter"],
+["Sudoku Master","puzzle","https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?w=400","https://www.crazygames.com/embed/sudoku"],
+["Mahjong","puzzle","https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=400","https://www.crazygames.com/embed/mahjong"],
+["Word Guess","puzzle","https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400","https://www.crazygames.com/embed/wordle-unlimited"],
+["Chess","puzzle","https://images.unsplash.com/photo-1528819622765-d6bcf132f793?w=400","https://www.crazygames.com/embed/chess"],
+["Subway Runner","action","https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400","https://www.crazygames.com/embed/subway-surfers"],
+["Temple Run 2","action","https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400","https://www.crazygames.com/embed/temple-run-2"],
+["Jetpack Joyride","action","https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=400","https://www.crazygames.com/embed/jetpack-joyride"],
+["Stickman Fighter","action","https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400","https://www.crazygames.com/embed/stickman-fighter"],
+["Ninja Jump","action","https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400","https://www.crazygames.com/embed/ninja-jump"],
+["Angry Birds Style","action","https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400","https://www.crazygames.com/embed/angry-birds"],
+["Tank Stars","shooting","https://images.unsplash.com/photo-1542751110-97427bbecf20?w=400","https://www.crazygames.com/embed/tank-stars"],
+["War Strike","shooting","https://images.unsplash.com/photo-1592155931584-901ac15763e3?w=400","https://www.crazygames.com/embed/war-strike"],
+["Zombie Survival","shooting","https://images.unsplash.com/photo-1509557965875-b88c97052f0e?w=400","https://www.crazygames.com/embed/zombie-survival"],
+["Football Legends","action","https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=400","https://www.crazygames.com/embed/soccer-random"],
+["Basketball FRVR","action","https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400","https://www.crazygames.com/embed/basketball-frvr"],
+["8 Ball Pool","action","https://images.unsplash.com/photo-1530549387789-4c1017266635?w=400","https://www.crazygames.com/embed/8-ball-pool"],
+["Racing Nitro","car","https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400","https://www.crazygames.com/embed/nitro-racing"],
+["Monster Truck","car","https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=400","https://www.crazygames.com/embed/monster-truck"]
+];
+
+let cat='all';
+const cats=[['all','🔥 All'],['car','🚗 Car'],['shooting','🔫 Shooting'],['bike','🏍️ Bike'],['puzzle','🧩 Puzzle'],['action','⚡ Action']];
+document.getElementById('cats').innerHTML=cats.map(c=>`<div class="cat ${c[0]==='all'?'active':''}" onclick="setCat('${c[0]}',this)">${c[1]}</div>`).join("");
+function setCat(c,el){cat=c;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));el.classList.add('active');render()}
+function render(){
+  let q=document.getElementById('search').value.toLowerCase();
+  let f=G.filter(g=>(cat==='all'||g[1]===cat)&&g[0].toLowerCase().includes(q));
+  document.getElementById('grid').innerHTML=f.map((g,i)=>`
+  <div class="card" onclick="play('${g[0]}','${g[3]}')">
+    ${i<3?'<span class="hot">🔥 HOT</span>':''}<span class="new">FREE</span>
+    <img src="${g[2]}" loading="lazy">
+    <div class="info"><b>${g[0]}</b><br><small>${g[1].toUpperCase()} • No Download</small><button class="playbtn">▶ PLAY NOW</button></div>
+  </div>`).join("");
+}
+function play(t,u){document.getElementById('ptitle').innerText="🎮 "+t;document.getElementById('frame').src=u;document.getElementById('player').style.display='flex'}
+function closeG(){document.getElementById('player').style.display='none';document.getElementById('frame').src=''}
+function fs(){let f=document.getElementById('frame');if(f.requestFullscreen)f.requestFullscreen()}
+render();
+</script>
+</body>
+</html>
